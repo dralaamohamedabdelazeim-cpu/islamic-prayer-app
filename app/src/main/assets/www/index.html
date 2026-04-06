@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد عبد العظيم الطويل الإسلامي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .prayer-times {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .prayer-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .prayer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .prayer-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .prayer-time {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .city-selector {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .city-selector input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .city-selector button {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .city-selector button:hover {
+            background: #764ba2;
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .hijri-date {
+            text-align: center;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕌 مواقيت الصلاة</h1>
+            <p>محمد عبد العظيم الطويل الإسلامي</p>
+            <p style="font-size: 12px; margin-top: 10px; color: #999;">تكريماً لوالدي رحمه الله</p>
+        </div>
+
+        <div class="hijri-date" id="hijriDate">جاري التحميل...</div>
+
+        <div class="city-selector">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="أدخل اسم المدينة" 
+                value="Cairo"
+                onkeypress="handleKeyPress(event)"
+            >
+            <button onclick="searchCity()">بحث</button>
+        </div>
+
+        <div id="loadingDiv" class="loading" style="display: none;">
+            جاري تحميل مواقيت الصلاة...
+        </div>
+
+        <div id="errorDiv" class="error" style="display: none;"></div>
+
+        <div class="prayer-times" id="prayerTimes">
+            <div class="prayer-card">
+                <div class="prayer-name">الفجر</div>
+                <div class="prayer-time" id="fajr">--:--</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">الشروق</div>
+                <div class="prayer-time" id="sunrise">--:--</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">الظهر</div>
+                <div class="prayer-time" id="dhuhr">--:--</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">العصر</div>
+                <div class="prayer-time" id="asr">--:--</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">المغرب</div>
+                <div class="prayer-time" id="maghrib">--:--</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">العشاء</div>
+                <div class="prayer-time" id="isha">--:--</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            ✨ تطبيق إسلامي شامل لمواقيت الصلاة والأذان
+        </div>
+    </div>
+
+    <script>
+        let currentCity = 'Cairo';
+
+        async function loadPrayerTimes(city = 'Cairo') {
+            const loadingDiv = document.getElementById('loadingDiv');
+            const errorDiv = document.getElementById('errorDiv');
+            
+            loadingDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+
+            try {
+                // جلب مواقيت الصلاة من Aladhan API
+                const response = await fetch(
+                    `https://api.aladhan.com/v1/timingsByCity?city=${city}&country=&method=5`
+                );
+
+                if (!response.ok) throw new Error('Failed to fetch prayer times');
+
+                const data = await response.json();
+                const timings = data.data.timings;
+
+                // تحديث أوقات الصلاة
+                document.getElementById('fajr').textContent = timings.Fajr.substring(0, 5);
+                document.getElementById('sunrise').textContent = timings.Sunrise.substring(0, 5);
+                document.getElementById('dhuhr').textContent = timings.Dhuhr.substring(0, 5);
+                document.getElementById('asr').textContent = timings.Asr.substring(0, 5);
+                document.getElementById('maghrib').textContent = timings.Maghrib.substring(0, 5);
+                document.getElementById('isha').textContent = timings.Isha.substring(0, 5);
+
+                // تحديث التاريخ الهجري
+                const hijri = data.data.date.hijri;
+                const hijriText = `${hijri.day} ${hijri.month.ar} ${hijri.year}`;
+                document.getElementById('hijriDate').textContent = hijriText;
+
+                currentCity = city;
+                loadingDiv.style.display = 'none';
+
+                // جدولة تنبيهات الصلاة
+                schedulePrayerAlarms(timings);
+
+            } catch (error) {
+                console.error('Error:', error);
+                errorDiv.textContent = '⚠️ خطأ في تحميل البيانات. تأكد من اتصالك بالإنترنت.';
+                errorDiv.style.display = 'block';
+                loadingDiv.style.display = 'none';
+            }
+        }
+
+        function schedulePrayerAlarms(timings) {
+            const prayers = [
+                { name: 'الفجر', time: timings.Fajr, id: 1 },
+                { name: 'الظهر', time: timings.Dhuhr, id: 2 },
+                { name: 'العصر', time: timings.Asr, id: 3 },
+                { name: 'المغرب', time: timings.Maghrib, id: 4 },
+                { name: 'العشاء', time: timings.Isha, id: 5 }
+            ];
+
+            const today = new Date();
+
+            prayers.forEach(prayer => {
+                const [hours, minutes] = prayer.time.split(':').map(Number);
+                const prayerTime = new Date(today);
+                prayerTime.setHours(hours, minutes, 0);
+
+                if (prayerTime > today && window.AndroidBridge) {
+                    const timeMs = prayerTime.getTime();
+                    window.AndroidBridge.schedulePrayerAlarm(prayer.name, timeMs, prayer.id);
+                }
+            });
+        }
+
+        function searchCity() {
+            const city = document.getElementById('cityInput').value.trim();
+            if (city) {
+                loadPrayerTimes(city);
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                searchCity();
+            }
+        }
+
+        // تحميل مواقيت الصلاة عند فتح التطبيق
+        window.addEventListener('load', () => {
+            loadPrayerTimes('Cairo');
+        });
+    </script>
+</body>
+</html>
